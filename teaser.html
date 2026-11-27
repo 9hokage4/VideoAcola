@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пепельная Корона — тизер</title>
+<style>
+:root{
+  --ink:#0b0b0b; --char:#1a1a1a; --ash:#c7c7c7; --paper:#f2f2f2;
+  --ember:#e07b2a; --ember2:#f08a38; --fog:#2b4a52; --fog2:#8fbcc6;
+  --ok:#7fb069; --warn:#e0a52a; --danger:#c0452a; --info:#6f8fae;
+  --xf:.9s; --glow:.6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--ember) var(--char);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--char)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--ember),var(--fog));border-radius:8px;border:2px solid var(--char)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--ember2),var(--fog2))}
+html,body{height:100%}
+body{background:var(--ink);overflow:hidden;font-family:Verdana,Geneva,sans-serif}
+#stage{position:relative;width:100%;height:100%;min-height:300px;aspect-ratio:16/9;max-height:100vh;overflow:hidden;background:var(--ink);color:var(--paper)}
+@media (min-aspect-ratio:16/9){#stage{height:100vh;width:177.78vh;margin:0 auto}}
+#stage.paused *{animation-play-state:paused!important}
+.bar{position:absolute;left:0;width:100%;height:6.5%;background:#000;z-index:40}
+.bar.top{top:0}.bar.bottom{bottom:0}
+
+#shots{position:absolute;inset:0;z-index:1}
+.shot{position:absolute;inset:0;opacity:0;transition:opacity var(--xf) ease}
+.shot.on{opacity:1}
+.shot .bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(26px) brightness(.5) saturate(.85);transform:scale(1.12);animation:bgdrift 18s ease-in-out infinite alternate}
+.shot:nth-child(even) .bg{animation-direction:alternate-reverse}
+@keyframes bgdrift{from{transform:scale(1.12) translate3d(-1.5%,0,0)}to{transform:scale(1.18) translate3d(1.5%,-1%,0)}}
+.shot img{position:absolute;left:4%;top:4%;width:92%;height:92%;object-fit:contain;display:block}
+.shot.miss img{display:none}
+
+.fog{position:absolute;inset:-20%;z-index:2;pointer-events:none;filter:blur(6px);opacity:.8;
+  background:radial-gradient(45% 38% at 30% 62%,rgba(43,74,82,.55),transparent 70%),radial-gradient(40% 34% at 74% 40%,rgba(43,74,82,.40),transparent 70%);
+  animation:drift 26s ease-in-out infinite alternate}
+.fog.f2{background:radial-gradient(50% 40% at 60% 78%,rgba(143,188,198,.16),transparent 70%);animation-duration:37s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(4%,-2%,0)}}
+#embers{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+#embers i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,var(--ember2) 55%,rgba(224,123,42,0) 78%);box-shadow:0 0 12px rgba(240,138,56,.55);animation:rise linear infinite}
+@keyframes rise{0%{transform:translate3d(0,0,0) scale(1);opacity:0}8%{opacity:.9}70%{opacity:.55}100%{transform:translate3d(var(--dx),-108vh,0) scale(.35);opacity:0}}
+#scrim{position:absolute;inset:0;z-index:8;background:#000;opacity:.86;transition:opacity 1s ease;pointer-events:none}
+
+.scene{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;padding:10% 8%;text-align:center;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.4s ease;pointer-events:none}
+.scene.on{opacity:1;transform:scale(1)}
+.kicker{font-size:clamp(9px,1.5vmin,14px);letter-spacing:.55em;text-transform:uppercase;color:var(--fog2)}
+#capwrap{position:absolute;left:0;right:0;bottom:11%;z-index:12;text-align:center;padding:0 10%;opacity:0;transition:opacity .8s}
+#stage.montage #capwrap{opacity:1}
+#cap{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(13px,2.6vmin,24px);color:var(--ash);text-shadow:0 2px 18px #000;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+#cap.in{opacity:1;transform:none}
+
+#sCrown svg{width:min(46%,420px);height:auto;transform:scale(.92);transition:transform 2.4s ease,filter 2.4s ease;filter:drop-shadow(0 0 0 rgba(224,123,42,0))}
+#sCrown.on svg{transform:scale(1);filter:drop-shadow(0 0 calc(30px*var(--glow)) rgba(224,123,42,.5))}
+.gem{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+#sTitle h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,6.6vmin,68px);font-weight:700;letter-spacing:.6em;opacity:0;text-shadow:0 0 calc(36px*var(--glow)) rgba(224,123,42,.4);transition:letter-spacing 2.6s ease,opacity 1.8s ease}
+#sTitle.on h1{letter-spacing:.14em;opacity:1}
+#sTitle p{font-size:clamp(11px,2.2vmin,20px);color:var(--ash);max-width:60ch;line-height:1.6}
+#sEnd .line{font-family:Georgia,serif;font-style:italic;font-size:clamp(12px,2.4vmin,22px);color:var(--ash);max-width:36ch}
+#sEnd .year{font-family:Georgia,serif;font-size:clamp(28px,7.4vmin,78px);font-weight:700;color:var(--ember2);letter-spacing:.18em;text-shadow:0 0 calc(40px*var(--glow)) rgba(224,123,42,.45)}
+#sEnd .pill{font-size:clamp(9px,1.7vmin,14px);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:linear-gradient(120deg,var(--ember2),var(--ember));padding:1.4vmin 3.4vmin;border-radius:999px;box-shadow:0 8px 30px rgba(224,123,42,.4)}
+#sEnd .studio{font-size:clamp(8px,1.3vmin,11px);letter-spacing:.3em;color:#7a7a7a;text-transform:uppercase}
+#sEnd svg{width:min(14%,110px);height:auto}
+
+.grain{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.06;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/></filter><rect width="140" height="140" filter="url(%23n)"/></svg>');animation:grain .9s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+.vig{position:absolute;inset:0;z-index:29;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(0,0,0,.72) 100%)}
+
+#snd{position:absolute;right:2.2%;top:8.4%;z-index:50;cursor:pointer;border:1px solid rgba(143,188,198,.4);background:rgba(11,11,11,.6);color:var(--fog2);border-radius:999px;padding:.9vmin 2vmin;font-size:clamp(9px,1.4vmin,12px);letter-spacing:.14em}
+#snd:hover{background:rgba(43,74,82,.5)}
+#snd.off{color:#8a8a8a;border-color:rgba(255,255,255,.15)}
+.hud{position:absolute;right:2.2%;bottom:8.4%;z-index:50;display:flex;align-items:center;gap:1.4vmin}
+.hud button{cursor:pointer;border:1px solid rgba(143,188,198,.4);background:rgba(11,11,11,.6);color:var(--fog2);width:4.4vmin;height:4.4vmin;min-width:30px;min-height:30px;border-radius:50%;font-size:1.6vmin}
+.hud button:hover{background:rgba(43,74,82,.5)}
+.prog{width:16vmin;min-width:90px;height:2px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--ember2))}
+#clock{font-size:1.5vmin;color:#8a8a8a;letter-spacing:.1em}
+@media (prefers-reduced-motion:reduce){.fog,#embers i,.grain,.shot .bg,.gem{animation:none!important}.scene{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="shots"></div>
+  <div class="fog f1"></div><div class="fog f2"></div>
+  <div id="embers"></div>
+  <div id="scrim"></div>
+
+  <section class="scene" id="s0"><span class="kicker">Kairos Games представляет</span></section>
+
+  <section class="scene" id="sCrown">
+    <svg viewBox="0 0 220 170" aria-label="Эмблема Пепельной Короны">
+      <polygon points="110,10 130,86 90,86" fill="#c9c9c9"/>
+      <polygon points="62,34 84,92 52,92" fill="#c9c9c9"/>
+      <polygon points="158,34 168,92 136,92" fill="#c9c9c9"/>
+      <path d="M22,98 L198,98 L188,124 L32,124 Z" fill="#c9c9c9"/>
+      <polygon class="gem" points="110,74 128,104 110,132 92,104" fill="#e07b2a"/>
+    </svg>
+  </section>
+
+  <section class="scene" id="sTitle">
+    <h1>ПЕПЕЛЬНАЯ КОРОНА</h1>
+    <p>Средневековое приключение о чести, потере и свете, который остаётся в нас, когда всё вокруг гаснет.</p>
+  </section>
+
+  <section class="scene" id="sEnd">
+    <svg viewBox="0 0 220 170" aria-label="Эмблема Пепельной Короны">
+      <polygon points="110,10 130,86 90,86" fill="#c9c9c9"/>
+      <polygon points="62,34 84,92 52,92" fill="#c9c9c9"/>
+      <polygon points="158,34 168,92 136,92" fill="#c9c9c9"/>
+      <path d="M22,98 L198,98 L188,124 L32,124 Z" fill="#c9c9c9"/>
+      <polygon class="gem" points="110,74 128,104 110,132 92,104" fill="#e07b2a"/>
+    </svg>
+    <p class="line">Каждое решение меняет то, каким тебя запомнит мир.</p>
+    <div class="year">2027</div>
+    <span class="pill">В список желаемого</span>
+    <span class="studio">Kairos Games · учебный проект</span>
+  </section>
+
+  <div id="capwrap"><p id="cap"></p></div>
+  <div class="vig"></div><div class="grain"></div>
+  <div class="bar top"></div><div class="bar bottom"></div>
+
+  <button id="snd" aria-pressed="true">Звук: вкл</button>
+  <div class="hud">
+    <button id="pp" title="Пауза / продолжить" aria-label="Пауза или продолжить">⏸</button>
+    <button id="rp" title="Заново" aria-label="Смотреть заново">⟲</button>
+    <div class="prog"><i id="pbar"></i></div>
+    <span id="clock">0:00</span>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* КАДРЫ: для локального просмотра оставь имена файлов (рядом с этим html).
+   Для Аколы вставь сюда полные URL загруженных картинок (jpg/png/webp/svg). */
+var SRC=['shot-01.jpg','shot-02.jpg','shot-03.jpg','shot-04.jpg','shot-05.jpg','shot-06.jpg'];
+var PLATES=[
+ {name:'ТУМАННАЯ ДОЛИНА',cap:'Пепел закрыл небо.',fb:['#16262b','#0d1417']},
+ {name:'ЦИТАДЕЛЬ ЭШЕНМУР',cap:'Лишь здесь ещё горят окна.',fb:['#1a2226','#0e1416']},
+ {name:'НОЧНОЙ ЛАГЕРЬ',cap:'Огонь, который нельзя унести с собой.',fb:['#0a0f12','#101a1e']},
+ {name:'ПЕРЕВАЛ МЕРТВЕЦОВ',cap:'Те, кто не дошёл, смотрят вслед.',fb:['#1c2e34','#0c1215']},
+ {name:'ТРОННЫЙ ЗАЛ',cap:'Корона ждёт того, кто вспомнит её имя.',fb:['#171310','#0d0b09']},
+ {name:'РЫНОК У ВОРОТ',cap:'Жизнь, которая упрямо продолжается.',fb:['#141c20','#0b1013']}
+];
+var EXTS=['jpg','png','webp','svg'];
+var DUR=4.5; /* длительность одного кадра, сек */
+var stage=document.getElementById('stage'),shotsBox=document.getElementById('shots'),embBox=document.getElementById('embers');
+var scrim=document.getElementById('scrim'),cap=document.getElementById('cap');
+var pp=document.getElementById('pp'),rp=document.getElementById('rp'),pbar=document.getElementById('pbar'),clock=document.getElementById('clock');
+var sndBtn=document.getElementById('snd');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var layers=PLATES.map(function(p,i){
+  var d=document.createElement('div'); d.className='shot miss';
+  var bg=document.createElement('div'); bg.className='bg';
+  bg.style.background='radial-gradient(70% 60% at 30% 40%,'+p.fb[0]+',transparent 75%),linear-gradient(160deg,'+p.fb[0]+','+p.fb[1]+')';
+  var im=new Image(); im.alt=p.name;
+  function setSrc(u){ im.src=u; bg.style.backgroundImage='url("'+u+'")'; d.classList.remove('miss'); }
+  im.onload=function(){ d.classList.remove('miss'); };
+  var src=SRC[i]||'';
+  if(/^(https?:|data:|\/\/|\.\/|\/)/.test(src)){ var t0=new Image(); t0.onload=function(){setSrc(src);}; t0.src=src; }
+  else{ (function tryExt(k){ if(k>=EXTS.length)return; var t=new Image();
+        t.onload=function(){setSrc(src.replace(/\.[a-z0-9]+$/i,'')+'.'+EXTS[k]);};
+        t.onerror=function(){tryExt(k+1);}; t.src=src.replace(/\.[a-z0-9]+$/i,'')+'.'+EXTS[k]; })(0); }
+  d.appendChild(bg); d.appendChild(im); shotsBox.appendChild(d); return d;
+});
+
+for(var i=0;i<26;i++){var e=document.createElement('i'),s=2+Math.random()*4,dd=6+Math.random()*9;
+  e.style.left=(Math.random()*100)+'%';e.style.width=s+'px';e.style.height=s+'px';
+  e.style.setProperty('--dx',(Math.random()*120-60)+'px');
+  e.style.animationDuration=dd+'s';e.style.animationDelay=(-Math.random()*dd)+'s';
+  embBox.appendChild(e);}
+
+/* звук: синтез, привязан к видимым событиям */
+var AC=null,master=null,choirG=null,soundOn=true;
+function audio(){ if(AC)return; var C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+  AC=new C(); master=AC.createGain(); master.gain.value=soundOn?.5:0; master.connect(AC.destination);
+  var len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),ch=buf.getChannelData(0);
+  for(var i=0;i<len;i++)ch[i]=Math.random()*2-1;
+  var wind=AC.createBufferSource(); wind.buffer=buf; wind.loop=true;
+  var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=320;
+  var wg=AC.createGain(); wg.gain.value=.16; wind.connect(lp); lp.connect(wg); wg.connect(master); wind.start();
+  var d1=AC.createOscillator(),d2=AC.createOscillator(),dg=AC.createGain();
+  d1.frequency.value=55; d2.frequency.value=55.7; dg.gain.value=.05;
+  d1.connect(dg); d2.connect(dg); dg.connect(master); d1.start(); d2.start();
+  choirG=AC.createGain(); choirG.gain.value=0;
+  var clp=AC.createBiquadFilter(); clp.type='lowpass'; clp.frequency.value=900; clp.connect(choirG); choirG.connect(master);
+  [110,164.8,220,277.2].forEach(function(f){var o=AC.createOscillator();o.type='triangle';o.frequency.value=f;var g=AC.createGain();g.gain.value=.05;o.connect(g);g.connect(clp);o.start();});
+}
+function resume(){ audio(); if(AC&&AC.state==='suspended')AC.resume(); }
+document.addEventListener('pointerdown',resume);
+function whoosh(){ if(!AC||!soundOn)return; var t=AC.currentTime,n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate),c=b.getChannelData(0);
+  for(var i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);
+  n.buffer=b; var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(300,t); bp.frequency.exponentialRampToValueAtTime(1400,t+.5);
+  var g=AC.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.12); g.gain.exponentialRampToValueAtTime(.0001,t+.6);
+  n.connect(bp); bp.connect(g); g.connect(master); n.start(t); n.stop(t+.65); }
+function drum(){ if(!AC||!soundOn)return; var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  o.frequency.setValueAtTime(120,t); o.frequency.exponentialRampToValueAtTime(42,t+.22);
+  g.gain.setValueAtTime(.22,t); g.gain.exponentialRampToValueAtTime(.0001,t+.3);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+.32); }
+function crackle(){ if(!AC||!soundOn)return; var t=AC.currentTime,n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate),c=b.getChannelData(0);
+  for(var i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,2);
+  n.buffer=b; var hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=1800;
+  var g=AC.createGain(); g.gain.value=.05+Math.random()*.05; n.connect(hp); hp.connect(g); g.connect(master); n.start(t); }
+sndBtn.addEventListener('click',function(ev){ ev.stopPropagation(); soundOn=!soundOn; resume();
+  if(master)master.gain.setTargetAtTime(soundOn?.5:0,AC.currentTime,.1);
+  sndBtn.textContent='Звук: '+(soundOn?'вкл':'выкл'); sndBtn.classList.toggle('off',!soundOn); sndBtn.setAttribute('aria-pressed',String(soundOn)); });
+
+/* таймлайн: 2.2 + 6×4.5 + 3.4 + 3.2 + 3.2 = 39 с */
+var COLD=2.2,CROWN=3.4,TITLE=3.2,END=3.2,TOTAL=COLD+PLATES.length*DUR+CROWN+TITLE+END;
+function phase(t){
+  if(t<COLD)return{m:'cold',i:-1};
+  var mt=t-COLD,plates=PLATES.length*DUR;
+  if(mt<plates)return{m:'plates',i:Math.min(PLATES.length-1,Math.floor(mt/DUR))};
+  var r=mt-plates;
+  if(r<CROWN)return{m:'crown',i:-1};
+  if(r<CROWN+TITLE)return{m:'title',i:-1};
+  return{m:'end',i:-1};
+}
+var acc=0,last=performance.now(),playing=!reduce,curKey='',curIdx=-1;
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function render(t){
+  var ph=phase(t);
+  scrim.style.opacity={cold:.86,plates:.34,crown:.8,title:.86,end:.9}[ph.m];
+  stage.classList.toggle('montage',ph.m==='plates');
+  ['s0','sCrown','sTitle','sEnd'].forEach(function(id){document.getElementById(id).classList.remove('on');});
+  if(ph.m==='cold')document.getElementById('s0').classList.add('on');
+  if(ph.m==='crown')document.getElementById('sCrown').classList.add('on');
+  if(ph.m==='title')document.getElementById('sTitle').classList.add('on');
+  if(ph.m==='end')document.getElementById('sEnd').classList.add('on');
+  var idx=ph.m==='plates'?ph.i:(ph.m==='cold'?-1:PLATES.length-1);
+  layers.forEach(function(l,k){l.classList.toggle('on',k===Math.max(0,idx));});
+  var key=ph.m+':'+idx;
+  if(key!==curKey){
+    if(curKey!=='')whoosh();
+    if(ph.m==='plates'&&idx!==curIdx){ drum();
+      cap.classList.remove('in'); void cap.offsetWidth;
+      cap.textContent=PLATES[idx].cap; cap.classList.add('in'); }
+    curKey=key; curIdx=idx;
+  }
+  if(AC&&choirG)choirG.gain.setTargetAtTime((ph.m==='crown'||ph.m==='title'||ph.m==='end')?.5:0,AC.currentTime,.6);
+  if(ph.m==='plates'&&idx===2&&soundOn&&Math.random()<.09)crackle();
+  pbar.style.width=Math.min(100,t/TOTAL*100)+'%'; clock.textContent=fmt(t);
+}
+function setPlay(v){ playing=v; pp.textContent=v?'⏸':'▶'; stage.classList.toggle('paused',!v); if(v)resume(); }
+function loop(now){
+  var dt=Math.min(.1,(now-last)/1000); last=now;
+  if(playing){ acc+=dt; if(acc>=TOTAL){acc=0;curKey='';curIdx=-1;} }
+  render(acc); requestAnimationFrame(loop);
+}
+pp.addEventListener('click',function(ev){ ev.stopPropagation(); if(acc>=TOTAL-.05){acc=0;curKey='';curIdx=-1;setPlay(true);return;} setPlay(!playing); });
+rp.addEventListener('click',function(ev){ ev.stopPropagation(); acc=0;curKey='';curIdx=-1;setPlay(true); });
+stage.addEventListener('click',function(ev){ if(ev.target.closest('button'))return; pp.click(); });
+if(reduce){ acc=TOTAL-.01; render(acc); setPlay(false); }
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
